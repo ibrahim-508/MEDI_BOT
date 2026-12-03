@@ -9,6 +9,8 @@ import axios from "axios";
 import lottie from 'lottie-web';
 import { defineElement } from 'lord-icon-element';
 import ReactMarkdown from 'react-markdown';
+const API_BASE_URL =
+  process.env.REACT_APP_API_URL || "http://127.0.0.1:5001";
 
 defineElement(lottie.loadAnimation);
 const BHome = () => {
@@ -78,7 +80,7 @@ const BHome = () => {
       let response;
       if (selectedImage) {
         formData.append('image', selectedImg);
-        response = await axios.post("http://127.0.0.1:5001/botimg", formData, {
+        response = await axios.post(`${API_BASE_URL}/botimg`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
 
@@ -98,7 +100,7 @@ const BHome = () => {
         setSelectedImage(null);
         setSelectedImg(null);
       } else {
-        response = await axios.post("http://127.0.0.1:5001/bot", formData, {
+        response = await axios.post("http://127.0.0.1:5001/botimg", formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
 
