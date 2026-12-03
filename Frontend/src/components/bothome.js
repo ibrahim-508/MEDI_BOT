@@ -10,8 +10,7 @@ import lottie from 'lottie-web';
 import { defineElement } from 'lord-icon-element';
 import ReactMarkdown from 'react-markdown';
 const API_BASE_URL =
-  process.env.REACT_APP_API_URL || "http://127.0.0.1:5001";
-
+  process.env.REACT_APP_API_URL || "https://medi-bot-2fm5.onrender.com";
 defineElement(lottie.loadAnimation);
 const BHome = () => {
   const [listen, setListen] = useState(true);
@@ -100,7 +99,7 @@ const BHome = () => {
         setSelectedImage(null);
         setSelectedImg(null);
       } else {
-        response = await axios.post("http://127.0.0.1:5001/botimg", formData, {
+        response = await axios.post(`${API_BASE_URL}/botimg`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
 
